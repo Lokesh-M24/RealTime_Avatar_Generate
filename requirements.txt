@@ -1,0 +1,9 @@
+opencv-python==4.8.1.78
+mediapipe==0.10.14
+numpy==1.24.3
+socketio-client==0.7.2
+python-socketio==5.9.0
+flask==2.3.3
+flask-socketio==5.3.6
+Pillow==10.0.1
+scipy==1.11.3
