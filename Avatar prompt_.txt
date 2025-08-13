@@ -1,0 +1,210 @@
+Prompt to Give AI
+
+You are an expert in Computer Vision, Python, Unity 3D, and real-time interactive systems. I need you to create a complete working project from scratch that meets the following requirements:
+
+
+---
+
+1. Project Overview
+
+This project should detect a person in front of a camera in real-time.
+
+It must determine age, gender, skin tone, hair color, and facial features with high accuracy.
+
+Based on these parameters, it should select the most matching 3D character from a set of 10 pre-imported Unity 3D models.
+
+The selected character will be displayed on the screen in real-time.
+
+Only one person is allowed in the camera frame (ignore others if detected).
+
+Once a match is made, the parameters should stay locked until the person leaves and a new person enters.
+
+In the future, the project should be ready to implement motion tracking, so the 3D model copies the user’s movements.
+
+The system must run offline without internet.
+
+
+
+---
+
+2. Technical Requirements
+
+Computer Vision Side (Python)
+
+Use OpenCV + DeepFace (or alternative offline models like InsightFace, Mediapipe Face Mesh, or Dlib) for:
+
+Face detection
+
+Age estimation
+
+Gender detection
+
+Skin tone classification
+
+Hair color detection
+
+
+The output should be a JSON object containing:
+
+{
+  "age": 25,
+  "gender": "male",
+  "skin_tone": "light",
+  "hair_color": "black"
+}
+
+The JSON should be sent to Unity via Socket communication or local API.
+
+
+Unity Side
+
+Pre-import 10 3D character models (male/female, different skin tones and hair colors).
+
+Create a character selection system that:
+
+Reads the JSON from Python.
+
+Matches the closest 3D model based on attributes.
+
+Instantly displays the selected character in a 3D scene.
+
+
+Implement a single-person lock system (no switching while same person is present).
+
+Prepare hooks for future motion tracking.
+
+
+
+---
+
+3. Architecture
+
+📂 Project Folder
+ ├── 📂 python_cv
+ │    ├── main.py               # Runs camera feed, detects attributes
+ │    ├── detector.py           # Face & attribute detection logic
+ │    ├── requirements.txt      # Python dependencies
+ │    ├── install.bat           # Auto install Python & dependencies
+ │    └── send_to_unity.py      # Sends JSON to Unity
+ ├── 📂 unity_project
+ │    ├── 📂 Assets
+ │    │    ├── Models/          # 10 pre-imported 3D models
+ │    │    ├── Scripts/
+ │    │    │   ├── CharacterSelector.cs
+ │    │    │   ├── DataReceiver.cs
+ │    │    │   └── SceneManager.cs
+ │    ├── ProjectSettings/
+ │    └── UnityProject.sln
+ ├── run_offline.bat            # Starts Python + Unity together
+ └── README.txt                 # Instructions for setup
+
+
+---
+
+4. Implementation Steps
+
+1. Setup Python Environment
+
+Auto-install Python 3.10 (if not installed).
+
+Install OpenCV, Mediapipe, DeepFace (or offline equivalent), SocketIO.
+
+Run camera detection script.
+
+
+
+2. Face Attribute Detection
+
+Detect face → Estimate age, gender, skin tone, hair color.
+
+Save attributes in JSON.
+
+Send JSON to Unity via local socket.
+
+
+
+3. Unity Setup
+
+Import 10 models with different features.
+
+Create script to map JSON attributes to matching model.
+
+Display selected model in scene.
+
+
+
+4. Offline Ready
+
+No cloud dependencies — models stored locally.
+
+All libraries pre-installed via install.bat.
+
+Both Python & Unity projects packaged in a single ZIP with run script.
+
+
+
+5. Run Script
+
+run_offline.bat should:
+
+Start Python script for detection.
+
+Launch Unity scene.
+
+
+
+
+
+
+---
+
+5. Expected Output
+
+When a person stands in front of the camera:
+
+The system detects their age, gender, skin tone, hair color.
+
+The most matching 3D character is instantly displayed in Unity.
+
+No switching until the person leaves.
+
+
+Runs completely offline.
+
+
+
+---
+
+6. Deliverables
+
+Complete working code for both Python and Unity.
+
+install.bat for automatic setup.
+
+requirements.txt for Python.
+
+Unity package with models and scripts.
+
+run_offline.bat to start everything with one click.
+
+README.txt with clear setup instructions.
+
+No errors on first run.
+
+
+
+---
+
+7. Notes
+
+Accuracy is important, but speed is the top priority for the demo.
+
+Future motion tracking should be easy to add.
+
+Models should be lightweight for fast loading.
+
+
+
+---
+
+Do not give explanations — just provide the entire working project with code, assets setup, and scripts so I can run it without modifications.
